@@ -158,7 +158,17 @@ internal static class Program
             File.Copy(Environment.ProcessPath!, setupCopy, overwrite: true);
         }
 
-        foreach (var stale in Directory.EnumerateFiles(Path.GetDirectoryName(setupCopy)!, "*.delete-*"))
+        // Windows Settings launches the uninstall string with the user's
+        // (filtered) token. The data directory itself stays admin-only, but the
+        // stored uninstaller must be readable/executable by standard users so
+        // "Uninstall" does not fail with access denied. It self-elevates after
+        // launch.
+        Log("Granting access to the stored uninstaller...");
+        var setupDir = Path.GetDirectoryName(setupCopy)!;
+        Run("icacls.exe", $"\"{setupDir}\" /grant \"*S-1-5-32-545:(OI)(CI)(RX)\"");
+        Run("icacls.exe", $"\"{setupCopy}\" /grant \"*S-1-5-32-545:(RX)\"");
+
+        foreach (var stale in Directory.EnumerateFiles(setupDir, "*.delete-*"))
         {
             TryDelete(stale);
         }

@@ -203,12 +203,6 @@ scripts\sign.ps1 -CertificateThumbprint <thumbprint>
 The certificate must be in `Cert:\CurrentUser\My` or `Cert:\LocalMachine\My`.
 Remove the local test certificate with `scripts\remove-signing-cert.ps1`.
 
-## Credits
-
-Created by **Hien** and **Minh**.
-
-Project home: https://github.com/HiennNek/PosPomodoro
-
 ## Known limitations
 
 - **Not production-ready yet.** Distribution uses a single-file

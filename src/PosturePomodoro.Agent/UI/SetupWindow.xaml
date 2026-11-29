@@ -302,9 +302,14 @@
                     </Border>
 
                     <Border Padding="14,12" CornerRadius="8" Background="{ThemeResource ControlFillColorSecondaryBrush}">
-                        <TextBlock
-                            Style="{StaticResource DescriptionStyle}"
-                            Text="Bấm Hoàn tất thiết lập để lưu. Bạn có thể mở lại Cài đặt từ biểu tượng ở khay hệ thống bất cứ lúc nào." />
+                        <StackPanel Spacing="6">
+                            <TextBlock
+                                Style="{StaticResource DescriptionStyle}"
+                                Text="Bấm Hoàn tất thiết lập để lưu. Bạn có thể mở lại Cài đặt từ biểu tượng ở khay hệ thống bất cứ lúc nào." />
+                            <TextBlock
+                                Style="{StaticResource DescriptionStyle}"
+                                Text="Được tạo bởi Hien và Minh · https://github.com/HiennNek/PosPomodoro" />
+                        </StackPanel>
                     </Border>
                 </StackPanel>
             </Grid>
