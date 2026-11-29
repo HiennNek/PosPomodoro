@@ -123,12 +123,18 @@ To remove it, use **Settings → Apps → Posture Pomodoro → Uninstall**, or r
 
 ```powershell
 artifacts\installer\PosturePomodoro.Setup.exe --uninstall
-artifacts\installer\PosturePomodoro.Setup.exe --uninstall --remove-data
 ```
 
-The first form keeps settings and password data; `--remove-data` deletes them
-too. The installer also stores a copy of itself in
-`C:\ProgramData\PosturePomodoro\Setup` so the uninstall entry keeps working.
+Uninstall removes everything: the installed files, the service, firewall rules,
+Start Menu shortcut, uninstall entry, `C:\ProgramData\PosturePomodoro` (settings,
+password, logs) and `%LOCALAPPDATA%\PosturePomodoro` (logs and posture baseline).
+`--remove-data` is still accepted as a compatibility alias. Reinstalling after a
+clean uninstall runs the first-run wizard again.
+
+The installer stores a copy of itself in `C:\ProgramData\PosturePomodoro\Setup`
+so the uninstall entry keeps working. Because a running executable cannot delete
+itself, that copy is renamed and deleted on the next reboot; a reinstall before
+then replaces it without being affected by the pending deletion.
 
 ## First run
 

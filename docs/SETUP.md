@@ -159,12 +159,13 @@ Use **Settings → Apps → Posture Pomodoro → Uninstall**, or run:
 
 ```powershell
 artifacts\installer\PosturePomodoro.Setup.exe --uninstall
-artifacts\installer\PosturePomodoro.Setup.exe --uninstall --remove-data
 ```
 
-This stops and deletes the service, removes firewall rules, the uninstall entry
-and `C:\Program Files\PosturePomodoro`, and keeps settings/password data. Add
-`--remove-data` to delete `C:\ProgramData\PosturePomodoro` as well.
+This stops and deletes the service, removes firewall rules, the uninstall entry,
+`C:\Program Files\PosturePomodoro`, `C:\ProgramData\PosturePomodoro` (settings and
+password) and `%LOCALAPPDATA%\PosturePomodoro` (logs and posture baseline).
+`--remove-data` is accepted as a compatibility alias but does the same thing.
+Reinstalling afterwards starts the first-run wizard again.
 
 ## Troubleshooting
 

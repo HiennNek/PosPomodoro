@@ -263,12 +263,15 @@ internal static class Program
             TryRun("netsh.exe", $"advfirewall firewall delete rule name=\"{name} (inbound)\"");
         }
 
-        var shortcut = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms),
-            "PosturePomodoro.lnk");
-        if (File.Exists(shortcut))
+        // Remove both spellings: older builds used the name without a space.
+        var programs = Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms);
+        foreach (var name in new[] { "Posture Pomodoro.lnk", "PosturePomodoro.lnk" })
         {
-            File.Delete(shortcut);
+            var shortcut = Path.Combine(programs, name);
+            if (File.Exists(shortcut))
+            {
+                TryDelete(shortcut);
+            }
         }
 
         Registry.LocalMachine.DeleteSubKeyTree(UninstallKey, throwOnMissingSubKey: false);
@@ -278,27 +281,16 @@ internal static class Program
             Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "PosturePomodoro");
         DeleteDirectory(installDir);
 
+        // A normal uninstall removes everything. --remove-data is kept only as
+        // a compatibility alias; there is no data left to remove twice.
         Step(report, "Đang dọn dữ liệu thiết lập...", 85);
-        if (removeData)
-        {
-            var dataDir = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "PosturePomodoro");
-            RemoveDataDirectory(dataDir);
-            DeleteDirectory(Path.Combine(GetInteractiveLocalAppData(), "PosturePomodoro"));
-        }
-        else
-        {
-            var marker = Path.Combine(
-                GetInteractiveLocalAppData(),
-                "PosturePomodoro",
-                "setup-required.json");
-            if (File.Exists(marker))
-            {
-                File.Delete(marker);
-            }
-        }
+        var dataDir = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "PosturePomodoro");
+        RemoveDataDirectory(dataDir);
+        DeleteDirectory(Path.Combine(GetInteractiveLocalAppData(), "PosturePomodoro"));
 
         Step(report, "Hoàn tất.", 100);
+        TryDelete(LogPath);
     }
 
     private static void Step(Action<string, int> report, string message, int percent)
@@ -396,6 +388,14 @@ internal static class Program
         }
 
         var setupDir = Path.Combine(dataDir, "Setup");
+        var setupDirFull = Path.GetFullPath(setupDir);
+        var self = Environment.ProcessPath;
+        var selfInSetup = self is not null &&
+            string.Equals(
+                Path.GetDirectoryName(Path.GetFullPath(self)),
+                setupDirFull,
+                StringComparison.OrdinalIgnoreCase);
+
         foreach (var entry in Directory.EnumerateFileSystemEntries(dataDir))
         {
             if (string.Equals(entry, setupDir, StringComparison.OrdinalIgnoreCase))
@@ -415,14 +415,6 @@ internal static class Program
 
         if (Directory.Exists(setupDir))
         {
-            var setupDirFull = Path.GetFullPath(setupDir);
-            var self = Environment.ProcessPath;
-            var selfInSetup = self is not null &&
-                string.Equals(
-                    Path.GetDirectoryName(Path.GetFullPath(self)),
-                    setupDirFull,
-                    StringComparison.OrdinalIgnoreCase);
-
             foreach (var file in Directory.EnumerateFiles(setupDir))
             {
                 if (selfInSetup && string.Equals(file, self, StringComparison.OrdinalIgnoreCase))
@@ -448,6 +440,36 @@ internal static class Program
                     Log("Could not rename the running uninstaller: " + ex.Message);
                     ScheduleDeleteOnReboot(self!);
                 }
+
+                // Only the file is scheduled. Scheduling deletion of the
+                // folder itself would also remove a fresh setup copy if the
+                // user reinstalls before the next reboot.
+            }
+            else
+            {
+                try
+                {
+                    Directory.Delete(setupDir, recursive: true);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    Log("Could not delete the setup directory: " + ex.Message);
+                }
+            }
+        }
+
+        if (!selfInSetup)
+        {
+            try
+            {
+                if (Directory.Exists(dataDir) && !Directory.EnumerateFileSystemEntries(dataDir).Any())
+                {
+                    Directory.Delete(dataDir);
+                }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                Log("Could not delete the data directory: " + ex.Message);
             }
         }
     }
