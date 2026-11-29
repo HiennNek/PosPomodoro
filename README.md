@@ -203,6 +203,12 @@ scripts\sign.ps1 -CertificateThumbprint <thumbprint>
 The certificate must be in `Cert:\CurrentUser\My` or `Cert:\LocalMachine\My`.
 Remove the local test certificate with `scripts\remove-signing-cert.ps1`.
 
+## Credits
+
+Created by **Hien** and **Minh**.
+
+Project home: https://github.com/HiennNek/PosPomodoro
+
 ## Known limitations
 
 - **Not production-ready yet.** Distribution uses a single-file
@@ -226,7 +232,8 @@ Remove the local test certificate with `scripts\remove-signing-cert.ps1`.
   The password and ACLs protect against a standard user, not against an admin
   who can stop the service or edit ProgramData.
 - The camera must be allowed for desktop apps in Windows privacy settings.
-- The model is not bundled; posture checks stay off until a model is supplied.
+- Posture checks require camera access for desktop apps; the MoveNet model and a
+  calibrated baseline are bundled, but recalibration is recommended for each user.
 - Break overlays are enforced by re-asserting z-order and relaunching the agent.
   A determined user can still log out or switch users; the Guardian handles the
   active console session only.

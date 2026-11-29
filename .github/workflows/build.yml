@@ -113,6 +113,8 @@ jobs:
           - SHA256SUMS.txt - checksums for the assets
 
           This build is not code-signed. Windows Smart App Control may block unsigned executables.
+
+          Credits: Hien and Minh - https://github.com/HiennNek/PosPomodoro
           "@
           $zip = Get-ChildItem 'artifacts/PosturePomodoro-*-x64.zip' |
               Select-Object -First 1
