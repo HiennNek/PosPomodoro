@@ -1,0 +1,430 @@
+<Window
+    x:Class="PosturePomodoro.Agent.UI.SettingsWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Window.SystemBackdrop>
+        <MicaBackdrop Kind="Base" />
+    </Window.SystemBackdrop>
+
+    <Grid x:Name="RootGrid">
+        <Grid.Resources>
+            <Style x:Key="SettingsCardStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="Padding" Value="20" />
+            </Style>
+            <Style x:Key="RowIconStyle" TargetType="Border">
+                <Setter Property="Width" Value="32" />
+                <Setter Property="Height" Value="32" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="Background" Value="{ThemeResource ControlFillColorSecondaryBrush}" />
+            </Style>
+            <Style x:Key="RowTitleStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextBlockStyle}">
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+            <Style x:Key="RowDescriptionStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+        </Grid.Resources>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid x:Name="AppTitleBar" Grid.Row="0" Padding="16,0,16,0">
+            <StackPanel
+                VerticalAlignment="Center"
+                Orientation="Horizontal"
+                Spacing="10">
+                <Border
+                    Width="24"
+                    Height="24"
+                    Background="{ThemeResource AccentFillColorDefaultBrush}"
+                    CornerRadius="6">
+                    <SymbolIcon Foreground="White" Symbol="Clock" />
+                </Border>
+                <TextBlock
+                    VerticalAlignment="Center"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    Text="Posture Pomodoro" />
+            </StackPanel>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel
+                MaxWidth="780"
+                Margin="28,8,28,24"
+                HorizontalAlignment="Center"
+                Spacing="18">
+                <StackPanel Spacing="6">
+                    <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="Cài đặt" />
+                    <TextBlock
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Style="{StaticResource BodyTextBlockStyle}"
+                        Text="Tập trung sâu hơn và giữ tư thế ngồi đúng." />
+                    <StackPanel
+                        Margin="0,2,0,0"
+                        Orientation="Horizontal"
+                        Spacing="8">
+                        <Ellipse
+                            Width="8"
+                            Height="8"
+                            VerticalAlignment="Center"
+                            Fill="{ThemeResource AccentFillColorDefaultBrush}" />
+                        <TextBlock
+                            x:Name="ConnectionText"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="Đang kết nối tới Guardian..." />
+                    </StackPanel>
+                </StackPanel>
+
+                <Border Style="{StaticResource SettingsCardStyle}">
+                    <StackPanel Spacing="18">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource RowIconStyle}">
+                                <SymbolIcon Symbol="Clock" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Spacing="2">
+                                <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Pomodoro" />
+                                <TextBlock
+                                    Style="{StaticResource RowDescriptionStyle}"
+                                    Text="Chọn nhịp tập trung và nghỉ phù hợp với bạn." />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="220" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center" Spacing="2">
+                                <TextBlock Style="{StaticResource RowTitleStyle}" Text="Chế độ" />
+                                <TextBlock
+                                    Style="{StaticResource RowDescriptionStyle}"
+                                    Text="Thời lượng được áp dụng cho mỗi phiên." />
+                            </StackPanel>
+                            <ComboBox
+                                x:Name="PresetBox"
+                                Grid.Column="1"
+                                HorizontalAlignment="Stretch"
+                                SelectionChanged="Preset_SelectionChanged">
+                                <ComboBoxItem Content="45 phút tập trung / 5 phút nghỉ" />
+                                <ComboBoxItem Content="25 phút tập trung / 5 phút nghỉ" />
+                                <ComboBoxItem Content="50 phút tập trung / 10 phút nghỉ" />
+                                <ComboBoxItem Content="90 phút tập trung / 20 phút nghỉ" />
+                                <ComboBoxItem Content="Tùy chỉnh" />
+                            </ComboBox>
+                        </Grid>
+
+                        <Grid
+                            x:Name="DurationsPanel"
+                            ColumnSpacing="12"
+                            RowSpacing="10"
+                            Visibility="Collapsed">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <NumberBox
+                                x:Name="FocusBox"
+                                Grid.Column="0"
+                                Header="Tập trung (phút)"
+                                Maximum="240"
+                                Minimum="1"
+                                SpinButtonPlacementMode="Compact" />
+                            <NumberBox
+                                x:Name="ShortBreakBox"
+                                Grid.Column="1"
+                                Header="Nghỉ ngắn (phút)"
+                                Maximum="60"
+                                Minimum="1"
+                                SpinButtonPlacementMode="Compact" />
+                            <NumberBox
+                                x:Name="LongBreakBox"
+                                Grid.Column="2"
+                                Header="Nghỉ dài (phút)"
+                                Maximum="120"
+                                Minimum="1"
+                                SpinButtonPlacementMode="Compact" />
+                            <NumberBox
+                                x:Name="IntervalBox"
+                                Grid.Column="3"
+                                Header="Nghỉ dài sau mỗi"
+                                Maximum="12"
+                                Minimum="1"
+                                SpinButtonPlacementMode="Compact" />
+                        </Grid>
+
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Spacing="2">
+                                <TextBlock Style="{StaticResource RowTitleStyle}" Text="Tự động chạy Pomodoro" />
+                                <TextBlock
+                                    Style="{StaticResource RowDescriptionStyle}"
+                                    Text="Bắt đầu phiên tập trung ngay khi ứng dụng khởi động. Bật theo mặc định." />
+                            </StackPanel>
+                            <ToggleSwitch
+                                x:Name="StartOnLaunchToggle"
+                                Grid.Column="1"
+                                OffContent="Tắt"
+                                OnContent="Bật" />
+                        </Grid>
+
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Spacing="2">
+                                <TextBlock Style="{StaticResource RowTitleStyle}" Text="Tự động bắt đầu sau giờ nghỉ" />
+                                <TextBlock
+                                    Style="{StaticResource RowDescriptionStyle}"
+                                    Text="Bắt đầu phiên tập trung tiếp theo ngay khi hết giờ nghỉ." />
+                            </StackPanel>
+                            <ToggleSwitch
+                                x:Name="AutoStartFocusToggle"
+                                Grid.Column="1"
+                                OffContent="Tắt"
+                                OnContent="Bật" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource SettingsCardStyle}">
+                    <StackPanel Spacing="18">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource RowIconStyle}">
+                                <SymbolIcon Symbol="Camera" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Spacing="2">
+                                <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Tư thế ngồi" />
+                                <TextBlock
+                                    Style="{StaticResource RowDescriptionStyle}"
+                                    Text="Camera xử lý ngay trên máy. Hình ảnh không được lưu." />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Spacing="2">
+                                <TextBlock Style="{StaticResource RowTitleStyle}" Text="Theo dõi tư thế" />
+                                <TextBlock
+                                    Style="{StaticResource RowDescriptionStyle}"
+                                    Text="Nhắc bạn khi ngồi lệch, gù lưng hoặc quá gần màn hình." />
+                            </StackPanel>
+                            <ToggleSwitch
+                                x:Name="PostureEnabledToggle"
+                                Grid.Column="1"
+                                OffContent="Tắt"
+                                OnContent="Bật" />
+                        </Grid>
+
+                        <Border
+                            Padding="14,10"
+                            Background="{ThemeResource ControlFillColorSecondaryBrush}"
+                            CornerRadius="8">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <SymbolIcon VerticalAlignment="Center" Symbol="View" />
+                                <TextBlock
+                                    x:Name="PostureStatusText"
+                                    VerticalAlignment="Center"
+                                    Text="Đã tắt kiểm tra tư thế."
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Spacing="2">
+                                <TextBlock Style="{StaticResource RowTitleStyle}" Text="Hiệu chỉnh tư thế" />
+                                <TextBlock
+                                    Style="{StaticResource RowDescriptionStyle}"
+                                    Text="Ngồi đúng tư thế trong 10 giây để tạo dữ liệu chuẩn." />
+                            </StackPanel>
+                            <Button
+                                Grid.Column="1"
+                                Click="Calibrate_Click"
+                                Content="Hiệu chỉnh" />
+                        </Grid>
+
+                        <Border
+                            Padding="14,10"
+                            Background="{ThemeResource ControlFillColorSecondaryBrush}"
+                            CornerRadius="8">
+                            <TextBlock
+                                Style="{StaticResource RowDescriptionStyle}"
+                                Text="Xem trước camera luôn bật trong lúc hiệu chỉnh (10 giây). Hình ảnh chỉ nằm trong bộ nhớ, không được lưu hay gửi đi." />
+                        </Border>
+
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Spacing="2">
+                                <TextBlock Style="{StaticResource RowTitleStyle}" Text="Thông báo" />
+                                <TextBlock
+                                    Style="{StaticResource RowDescriptionStyle}"
+                                    Text="Hiện thông báo khi tư thế chưa đúng." />
+                            </StackPanel>
+                            <ToggleSwitch
+                                x:Name="ToastToggle"
+                                Grid.Column="1"
+                                OffContent="Tắt"
+                                OnContent="Bật" />
+                        </Grid>
+
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Spacing="2">
+                                <TextBlock Style="{StaticResource RowTitleStyle}" Text="Âm thanh" />
+                                <TextBlock
+                                    Style="{StaticResource RowDescriptionStyle}"
+                                    Text="Phát tiếng nhắc nhẹ khi có cảnh báo." />
+                            </StackPanel>
+                            <ToggleSwitch
+                                x:Name="SoundToggle"
+                                Grid.Column="1"
+                                OffContent="Tắt"
+                                OnContent="Bật" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource SettingsCardStyle}">
+                    <StackPanel Spacing="18">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource RowIconStyle}">
+                                <SymbolIcon Symbol="Setting" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Spacing="2">
+                                <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Hệ thống" />
+                                <TextBlock
+                                    Style="{StaticResource RowDescriptionStyle}"
+                                    Text="Cách ứng dụng chạy cùng Windows." />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Spacing="2">
+                                <TextBlock Style="{StaticResource RowTitleStyle}" Text="Khởi động cùng Windows" />
+                                <TextBlock
+                                    Style="{StaticResource RowDescriptionStyle}"
+                                    Text="Guardian sẽ tự mở lại ứng dụng nếu bị đóng." />
+                            </StackPanel>
+                            <ToggleSwitch
+                                x:Name="AutoStartToggle"
+                                Grid.Column="1"
+                                OffContent="Tắt"
+                                OnContent="Bật" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource SettingsCardStyle}">
+                    <StackPanel Spacing="14">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource RowIconStyle}">
+                                <SymbolIcon Symbol="ProtectedDocument" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Spacing="2">
+                                <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Mật khẩu" />
+                                <TextBlock
+                                    Style="{StaticResource RowDescriptionStyle}"
+                                    Text="Bảo vệ cài đặt và việc kết thúc giờ nghỉ sớm." />
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock
+                            x:Name="PasswordStatusText"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap" />
+
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button
+                                x:Name="SetPasswordButton"
+                                Click="SetPassword_Click"
+                                Content="Đặt mật khẩu" />
+                            <Button
+                                x:Name="ChangePasswordButton"
+                                Click="ChangePassword_Click"
+                                Content="Đổi mật khẩu" />
+                            <Button
+                                x:Name="RemovePasswordButton"
+                                Click="RemovePassword_Click"
+                                Content="Xóa mật khẩu" />
+                            <Button Click="Recover_Click" Content="Dùng mã khôi phục" />
+                        </StackPanel>
+
+                        <TextBlock
+                            Style="{StaticResource RowDescriptionStyle}"
+                            Text="Mật khẩu chỉ được lưu dưới dạng mã băm Argon2id trong ProgramData và không rời khỏi máy này. Hãy cất mã khôi phục ở nơi an toàn." />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border
+            Grid.Row="2"
+            Padding="28,12"
+            Background="{ThemeResource LayerFillColorDefaultBrush}"
+            BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+            BorderThickness="0,1,0,0">
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock
+                    x:Name="StatusText"
+                    VerticalAlignment="Center"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    TextWrapping="Wrap" />
+                <Button
+                    Grid.Column="1"
+                    Click="Save_Click"
+                    Content="Lưu cài đặt"
+                    Style="{StaticResource AccentButtonStyle}" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

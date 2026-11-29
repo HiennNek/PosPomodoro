@@ -1,0 +1,51 @@
+# Build output
+bin/
+obj/
+dist/
+artifacts/
+.publish/
+.dotnet/
+*.nupkg
+*.snupkg
+
+# IDE / editor
+.vs/
+.idea/
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+_ReSharper*/
+*.DotSettings.user
+
+# Test / coverage output
+TestResults/
+TestResult.xml
+coverage*/
+*.coverage
+*.trx
+
+# Logs, temp and caches
+*.log
+*.tmp
+*.cache
+~$*
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local secrets and signing material
+*.pfx
+*.p12
+*.cer
+*.snk
+secrets.json
+appsettings.local.json
+*.local.ps1
+
+# Model binaries are fetched by scripts\fetch-model.ps1
+src/PosturePomodoro.Agent/Assets/model/*.onnx
+src/PosturePomodoro.Agent/Assets/model/*.onnx.data
+
+# Installer payload is generated from artifacts\publish
+src/PosturePomodoro.Installer/Payload.zip

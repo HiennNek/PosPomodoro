@@ -1,0 +1,60 @@
+name: Manual build
+
+# Intentionally manual only: no push or pull_request triggers.
+on:
+  workflow_dispatch:
+    inputs:
+      configuration:
+        description: Build configuration
+        required: true
+        default: Release
+        type: choice
+        options:
+          - Release
+          - Debug
+      publishArtifacts:
+        description: Publish self-contained x64 artifacts and upload them
+        required: false
+        default: true
+        type: boolean
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore PosturePomodoro.sln
+
+      - name: Build
+        run: dotnet build PosturePomodoro.sln -c ${{ inputs.configuration }} --no-restore -v minimal
+
+      - name: Run tests (in-process runner)
+        shell: pwsh
+        run: ./scripts/test-inproc.ps1
+
+      - name: Publish release artifacts
+        if: ${{ inputs.publishArtifacts }}
+        shell: pwsh
+        run: ./scripts/publish.ps1 -Configuration ${{ inputs.configuration }}
+
+      - name: Upload artifacts
+        if: ${{ inputs.publishArtifacts }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: PosturePomodoro-${{ inputs.configuration }}
+          path: |
+            artifacts/publish
+            artifacts/installer
+          if-no-files-found: warn
+
+      # Note: movenet.onnx is gitignored and fetched locally with
+      # scripts\fetch-model.ps1. Code signing needs a private certificate and
+      # is deliberately not performed in CI.

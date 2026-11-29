@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>PosturePomodoro.TestRunner</RootNamespace>
+    <AssemblyName>PosturePomodoro.TestRunner</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <Platforms>x64</Platforms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit" Version="2.9.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PosturePomodoro.Core\PosturePomodoro.Core.csproj" />
+    <ProjectReference Include="..\..\src\PosturePomodoro.Guardian\PosturePomodoro.Guardian.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\tests\PosturePomodoro.Core.Tests\*.cs" LinkBase="Tests" />
+    <Compile Include="..\..\tests\PosturePomodoro.Guardian.Tests\*.cs" LinkBase="GuardianTests" />
+  </ItemGroup>
+
+</Project>
