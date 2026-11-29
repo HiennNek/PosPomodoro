@@ -409,7 +409,7 @@ public sealed class PostureMonitor
             {
                 issues.Add(new PostureIssue(
                     PostureIssueKind.Slouch,
-                    "Bạn đang gù lưng. Hãy ngồi thẳng và đưa đầu về trên vai.",
+                    "Bạn đang gù lưng. Hãy ngồi thẳng.",
                     neckDrift,
                     neckTolerance));
             }

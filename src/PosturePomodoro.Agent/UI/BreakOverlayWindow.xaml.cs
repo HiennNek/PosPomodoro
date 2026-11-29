@@ -29,7 +29,7 @@ public sealed partial class BreakOverlayWindow : Window
     private bool _suppressValueChanged;
     private bool _closed;
 
-    private const string HoldHint = "Kéo thanh trượt đến đầu để bỏ qua giờ nghỉ (10 giây).";
+    private const string HoldHint = "Kéo hết thanh trượt để bỏ qua breaktime (10 giây).";
 
     public BreakOverlayWindow(RectInt32 bounds, bool isPrimary)
     {
@@ -86,10 +86,10 @@ public sealed partial class BreakOverlayWindow : Window
         _skip = skip;
         _beginHold = beginHold;
         _totalSeconds = Math.Max(1, info.RemainingSeconds);
-        PhaseText.Text = info.Phase == Core.Pomodoro.PomodoroPhase.LongBreak ? "Nghỉ dài" : "Nghỉ ngắn";
+        PhaseText.Text = info.Phase == Core.Pomodoro.PomodoroPhase.LongBreak ? "Break dài" : "Break ngắn";
         SubtitleText.Text = info.Phase == Core.Pomodoro.PomodoroPhase.LongBreak
-            ? "Một giờ nghỉ dài hơn. Hãy đứng dậy, vươn vai và nhìn ra xa."
-            : "Hãy nhìn ra xa, chớp mắt và thả lỏng vai.";
+            ? "Breaktime dài hơn. Hãy đứng dậy, uống nước và chuyển động cơ thể."
+            : "Hãy nhìn ra xa, chớp mắt và thả lỏng cơ thể.";
         CountdownBar.Maximum = _totalSeconds;
 
         _passwordRequired = passwordRequired;
@@ -329,7 +329,7 @@ public sealed partial class BreakOverlayWindow : Window
         if (remaining <= 0)
         {
             _holdTimer.Stop();
-            HoldHintText.Text = "Đang bỏ qua giờ nghỉ...";
+            HoldHintText.Text = "Đang bỏ qua breaktime...";
             _ = SubmitSkipAsync(null);
             return;
         }
@@ -354,7 +354,7 @@ public sealed partial class BreakOverlayWindow : Window
         }
 
         sender.Stop();
-        HoldHintText.Text = "Đang bỏ qua giờ nghỉ...";
+        HoldHintText.Text = "Đang bỏ qua breaktime...";
         await SubmitSkipAsync(null);
     }
 

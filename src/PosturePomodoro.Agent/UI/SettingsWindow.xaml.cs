@@ -66,8 +66,8 @@ public sealed partial class SettingsWindow : Window
         _snapshot = snapshot;
         ConnectionText.Text = $"Đã kết nối Guardian {snapshot.GuardianVersion}.";
         PasswordStatusText.Text = snapshot.PasswordEnabled
-            ? "Đã đặt mật khẩu. Cần mật khẩu để đổi cài đặt hoặc kết thúc giờ nghỉ sớm."
-            : "Chưa đặt mật khẩu. Để kết thúc giờ nghỉ sớm, hãy kéo thanh trượt đến đầu và đợi 10 giây.";
+            ? "Đã đặt mật khẩu. Cần mật khẩu để đổi cài đặt hoặc kết thúc breaktime sớm."
+            : "Chưa đặt mật khẩu. Để kết thúc breaktime sớm, hãy kéo thanh trượt đến đầu và đợi 10 giây.";
         SetPasswordButton.IsEnabled = !snapshot.PasswordEnabled;
         ChangePasswordButton.IsEnabled = snapshot.PasswordEnabled;
         RemovePasswordButton.IsEnabled = snapshot.PasswordEnabled;

@@ -58,7 +58,7 @@
                 Style="{StaticResource BodyTextBlockStyle}"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                 TextWrapping="Wrap"
-                Text="Cùng thiết lập Posture Pomodoro trong vài bước ngắn." />
+                Text="Cùng thiết lập Posture Pomodoro trong vài bước đơn giản." />
         </StackPanel>
 
         <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
@@ -83,22 +83,22 @@
                                 <SymbolIcon Foreground="White" Symbol="Clock" />
                             </Border>
                             <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
-                                <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="45 phút tập trung, 5 phút nghỉ" />
-                                <TextBlock Style="{StaticResource DescriptionStyle}" Text="Nhịp mặc định. Bạn có thể chọn 25/5, 50/10, 90/20 hoặc tự đặt." />
+                                <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="45 phút focus, 5 phút break" />
+                                <TextBlock Style="{StaticResource DescriptionStyle}" Text="Thời gian mặc định. Bạn có thể chọn 25/5, 50/10, 90/20 hoặc tự đặt." />
                             </StackPanel>
                         </Grid>
                     </Border>
 
                     <Border Style="{StaticResource CardStyle}">
                         <StackPanel Spacing="12">
-                            <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Chuẩn bị trong ba bước" />
+                            <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Cài đặt trong ba bước" />
                             <Grid ColumnSpacing="12">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="24" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <FontIcon Glyph="&#xE823;" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
-                                <TextBlock Grid.Column="1" TextWrapping="Wrap" Text="Chọn nhịp làm việc và cách khởi động cùng Windows." />
+                                <TextBlock Grid.Column="1" TextWrapping="Wrap" Text="Chọn thời gian và cách khởi động cùng Windows." />
                             </Grid>
                             <Grid ColumnSpacing="12">
                                 <Grid.ColumnDefinitions>
@@ -106,7 +106,7 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <FontIcon Glyph="&#xE722;" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
-                                <TextBlock Grid.Column="1" TextWrapping="Wrap" Text="Hiệu chỉnh tư thế ngồi bằng camera. Hình ảnh chỉ xử lý trên máy." />
+                                <TextBlock Grid.Column="1" TextWrapping="Wrap" Text="Hiệu chỉnh tư thế ngồi bằng camera. Hình ảnh chỉ được xử lý trên máy và không lưu lại ở bất cứ đâu." />
                             </Grid>
                             <Grid ColumnSpacing="12">
                                 <Grid.ColumnDefinitions>
@@ -114,9 +114,9 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <FontIcon Glyph="&#xE72E;" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
-                                <TextBlock Grid.Column="1" TextWrapping="Wrap" Text="Đặt mật khẩu tùy chọn để bảo vệ cài đặt và giờ nghỉ." />
+                                <TextBlock Grid.Column="1" TextWrapping="Wrap" Text="Đặt mật khẩu tùy chọn để bảo vệ cài đặt và breaktime." />
                             </Grid>
-                            <TextBlock Style="{StaticResource DescriptionStyle}" Text="Bạn có thể đổi lại mọi thứ bất cứ lúc nào trong Cài đặt ở khay hệ thống." />
+                            <TextBlock Style="{StaticResource DescriptionStyle}" Text="Bạn có thể đổi lại mọi thứ bất cứ lúc nào trong Cài đặt ở system tray (khay hệ thống)." />
                         </StackPanel>
                     </Border>
                 </StackPanel>
@@ -131,13 +131,13 @@
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Spacing="2">
                                     <TextBlock Style="{StaticResource BodyTextBlockStyle}" Text="Chế độ Pomodoro" />
-                                    <TextBlock Style="{StaticResource DescriptionStyle}" Text="45 phút là mặc định. Bạn có thể chọn nhịp khác hoặc tự đặt." />
+                                    <TextBlock Style="{StaticResource DescriptionStyle}" Text="Mặc định 45p. Bạn có thể chọn thời gian khác." />
                                 </StackPanel>
                                 <ComboBox x:Name="PresetBox" Grid.Column="1" HorizontalAlignment="Stretch" SelectionChanged="Preset_SelectionChanged">
-                                    <ComboBoxItem Content="45 phút tập trung / 5 phút nghỉ" />
-                                    <ComboBoxItem Content="25 phút tập trung / 5 phút nghỉ" />
-                                    <ComboBoxItem Content="50 phút tập trung / 10 phút nghỉ" />
-                                    <ComboBoxItem Content="90 phút tập trung / 20 phút nghỉ" />
+                                    <ComboBoxItem Content="45 phút focus / 5 phút break" />
+                                    <ComboBoxItem Content="25 phút focus / 5 phút break" />
+                                    <ComboBoxItem Content="50 phút focus / 10 phút break" />
+                                    <ComboBoxItem Content="90 phút focus / 20 phút break" />
                                     <ComboBoxItem Content="Tùy chỉnh" />
                                 </ComboBox>
                             </Grid>
@@ -148,10 +148,10 @@
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
-                                <NumberBox x:Name="FocusBox" Grid.Column="0" Header="Tập trung (phút)" Minimum="1" Maximum="240" SpinButtonPlacementMode="Compact" />
-                                <NumberBox x:Name="ShortBreakBox" Grid.Column="1" Header="Nghỉ ngắn (phút)" Minimum="1" Maximum="60" SpinButtonPlacementMode="Compact" />
-                                <NumberBox x:Name="LongBreakBox" Grid.Column="2" Header="Nghỉ dài (phút)" Minimum="1" Maximum="120" SpinButtonPlacementMode="Compact" />
-                                <NumberBox x:Name="IntervalBox" Grid.Column="3" Header="Nghỉ dài sau mỗi" Minimum="1" Maximum="12" SpinButtonPlacementMode="Compact" />
+                                <NumberBox x:Name="FocusBox" Grid.Column="0" Header="Focus (phút)" Minimum="1" Maximum="240" SpinButtonPlacementMode="Compact" />
+                                <NumberBox x:Name="ShortBreakBox" Grid.Column="1" Header="Break ngắn (phút)" Minimum="1" Maximum="60" SpinButtonPlacementMode="Compact" />
+                                <NumberBox x:Name="LongBreakBox" Grid.Column="2" Header="Break dài (phút)" Minimum="1" Maximum="120" SpinButtonPlacementMode="Compact" />
+                                <NumberBox x:Name="IntervalBox" Grid.Column="3" Header="Break dài sau mỗi" Minimum="1" Maximum="12" SpinButtonPlacementMode="Compact" />
                             </Grid>
                         </StackPanel>
                     </Border>
@@ -165,7 +165,7 @@
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Spacing="2">
                                     <TextBlock Text="Tự động chạy Pomodoro" />
-                                    <TextBlock Style="{StaticResource DescriptionStyle}" Text="Bắt đầu phiên tập trung ngay khi ứng dụng khởi động. Bật theo mặc định." />
+                                    <TextBlock Style="{StaticResource DescriptionStyle}" Text="Bắt đầu tính thời gian focus session khi khởi động (Bật theo mặc định)" />
                                 </StackPanel>
                                 <ToggleSwitch x:Name="StartOnLaunchToggle" Grid.Column="1" OffContent="Tắt" OnContent="Bật" IsOn="True" />
                             </Grid>
@@ -175,8 +175,8 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Spacing="2">
-                                    <TextBlock Text="Tự bắt đầu phiên tiếp theo" />
-                                    <TextBlock Style="{StaticResource DescriptionStyle}" Text="Bắt đầu tập trung ngay khi hết giờ nghỉ." />
+                                    <TextBlock Text="Tự bắt đầu session tiếp theo" />
+                                    <TextBlock Style="{StaticResource DescriptionStyle}" Text="Bắt đầu focus ngay khi hết breaktime." />
                                 </StackPanel>
                                 <ToggleSwitch x:Name="AutoStartFocusToggle" Grid.Column="1" OffContent="Tắt" OnContent="Bật" />
                             </Grid>
@@ -194,14 +194,14 @@
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Spacing="2">
                                     <TextBlock Text="Theo dõi bằng camera" />
-                                    <TextBlock Style="{StaticResource DescriptionStyle}" Text="Xử lý ngay trên máy. Hình ảnh không được lưu hay gửi đi." />
+                                    <TextBlock Style="{StaticResource DescriptionStyle}" Text="Được xử lý ngay trên máy. Hình ảnh của bạn không được lưu lại hay gửi đi bất cứ đâu" />
                                 </StackPanel>
                                 <ToggleSwitch x:Name="PostureEnabledToggle" Grid.Column="1" OffContent="Tắt" OnContent="Bật" />
                             </Grid>
                             <Border Padding="12,10" CornerRadius="8" Background="{ThemeResource ControlFillColorSecondaryBrush}">
                                 <TextBlock
                                     Style="{StaticResource DescriptionStyle}"
-                                    Text="Khi bấm Hiệu chỉnh ngay, cửa sổ xem trước camera sẽ mở tự động trong 10 giây. Không có tùy chọn tắt: hình ảnh chỉ xử lý trên máy, không lưu hay gửi đi." />
+                                    Text="Khi bấm Hiệu chỉnh ngay, preview camera sẽ mở trong vòng 10s" />
                             </Border>
                         </StackPanel>
                     </Border>
@@ -210,7 +210,7 @@
                         <StackPanel Spacing="14">
                             <StackPanel Spacing="2">
                                 <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Hiệu chỉnh tư thế" />
-                                <TextBlock Style="{StaticResource DescriptionStyle}" Text="Ngồi thẳng, nhìn thẳng vào camera trong 10 giây để tạo dữ liệu chuẩn." />
+                                <TextBlock Style="{StaticResource DescriptionStyle}" Text="Ngồi thẳng, nhìn thẳng vào camera trong 10s." />
                             </StackPanel>
                             <Button Click="Calibrate_Click" Content="Hiệu chỉnh ngay" />
                             <Border Padding="12,10" CornerRadius="8" Background="{ThemeResource ControlFillColorSecondaryBrush}">
@@ -240,7 +240,7 @@
                             <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Ứng dụng chạy ở đâu?" />
                             <TextBlock
                                 Style="{StaticResource DescriptionStyle}"
-                                Text="Sau khi thiết lập, Posture Pomodoro nằm ở khay hệ thống gần đồng hồ. Nhấp đúp vào biểu tượng để mở Cài đặt. Trên Windows 11, biểu tượng mới có thể nằm trong mục ẩn — bấm dấu ^ rồi kéo biểu tượng ra ngoài." />
+                                Text="Sau khi thiết lập, Posture Pomodoro nằm ở system tray (khay hệ thống)" />
                         </StackPanel>
                     </Border>
                 </StackPanel>
@@ -254,8 +254,8 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Spacing="2">
-                                    <TextBlock Text="Bảo vệ cài đặt và giờ nghỉ" />
-                                    <TextBlock Style="{StaticResource DescriptionStyle}" Text="Nếu không đặt mật khẩu, bạn kéo thanh trượt đến đầu và đợi 10 giây để kết thúc giờ nghỉ sớm." />
+                                    <TextBlock Text="Bảo vệ cài đặt và breaktime" />
+                                    <TextBlock Style="{StaticResource DescriptionStyle}" Text="Nếu không đặt mật khẩu, bạn kéo hết thanh trượt và đợi 10 giây để kết thúc breaktime sớm." />
                                 </StackPanel>
                                 <ToggleSwitch x:Name="PasswordToggle" Grid.Column="1" OffContent="Tắt" OnContent="Bật" Toggled="PasswordToggle_Toggled" />
                             </Grid>
@@ -285,11 +285,11 @@
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="Auto" />
                                 </Grid.RowDefinitions>
-                                <TextBlock Style="{StaticResource SummaryLabelStyle}" Text="Nhịp làm việc" />
+                                <TextBlock Style="{StaticResource SummaryLabelStyle}" Text="Thời gian focus" />
                                 <TextBlock x:Name="SummaryPresetText" Grid.Column="1" Style="{StaticResource SummaryValueStyle}" />
                                 <TextBlock Grid.Row="1" Style="{StaticResource SummaryLabelStyle}" Text="Tự động chạy" />
                                 <TextBlock x:Name="SummaryStartOnLaunchText" Grid.Row="1" Grid.Column="1" Style="{StaticResource SummaryValueStyle}" />
-                                <TextBlock Grid.Row="2" Style="{StaticResource SummaryLabelStyle}" Text="Tự bắt đầu sau nghỉ" />
+                                <TextBlock Grid.Row="2" Style="{StaticResource SummaryLabelStyle}" Text="Tự bắt đầu sau break" />
                                 <TextBlock x:Name="SummaryAutoNextText" Grid.Row="2" Grid.Column="1" Style="{StaticResource SummaryValueStyle}" />
                                 <TextBlock Grid.Row="3" Style="{StaticResource SummaryLabelStyle}" Text="Tư thế ngồi" />
                                 <TextBlock x:Name="SummaryPostureText" Grid.Row="3" Grid.Column="1" Style="{StaticResource SummaryValueStyle}" />
@@ -305,10 +305,10 @@
                         <StackPanel Spacing="6">
                             <TextBlock
                                 Style="{StaticResource DescriptionStyle}"
-                                Text="Bấm Hoàn tất thiết lập để lưu. Bạn có thể mở lại Cài đặt từ biểu tượng ở khay hệ thống bất cứ lúc nào." />
+                                Text="Bấm Hoàn tất thiết lập để lưu. Bạn có thể mở lại Cài đặt từ biểu tượng ở system tray (khay hệ thống) thống bất cứ lúc nào." />
                             <TextBlock
                                 Style="{StaticResource DescriptionStyle}"
-                                Text="Được tạo bởi Hien và Minh · https://github.com/HiennNek/PosPomodoro" />
+                                Text="Made by Hien & Minh - https://github.com/HiennNek/PosPomodoro" />
                         </StackPanel>
                     </Border>
                 </StackPanel>

@@ -97,7 +97,7 @@
                                 <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Pomodoro" />
                                 <TextBlock
                                     Style="{StaticResource RowDescriptionStyle}"
-                                    Text="Chọn nhịp tập trung và nghỉ phù hợp với bạn." />
+                                    Text="Chọn thời gian focus và break phù hợp với bạn." />
                             </StackPanel>
                         </Grid>
 
@@ -175,7 +175,7 @@
                                 <TextBlock Style="{StaticResource RowTitleStyle}" Text="Tự động chạy Pomodoro" />
                                 <TextBlock
                                     Style="{StaticResource RowDescriptionStyle}"
-                                    Text="Bắt đầu phiên tập trung ngay khi ứng dụng khởi động. Bật theo mặc định." />
+                                    Text="Bắt đầu focus session ngay khi ứng dụng khởi động. Bật theo mặc định." />
                             </StackPanel>
                             <ToggleSwitch
                                 x:Name="StartOnLaunchToggle"
@@ -193,7 +193,7 @@
                                 <TextBlock Style="{StaticResource RowTitleStyle}" Text="Tự động bắt đầu sau giờ nghỉ" />
                                 <TextBlock
                                     Style="{StaticResource RowDescriptionStyle}"
-                                    Text="Bắt đầu phiên tập trung tiếp theo ngay khi hết giờ nghỉ." />
+                                    Text="Bắt đầu focus session tiếp theo ngay khi hết giờ nghỉ." />
                             </StackPanel>
                             <ToggleSwitch
                                 x:Name="AutoStartFocusToggle"
@@ -218,7 +218,7 @@
                                 <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Tư thế ngồi" />
                                 <TextBlock
                                     Style="{StaticResource RowDescriptionStyle}"
-                                    Text="Camera xử lý ngay trên máy. Hình ảnh không được lưu." />
+                                    Text="Hình ảnh của bạn sẽ không được lưu ở bất kỳ đâu" />
                             </StackPanel>
                         </Grid>
 
@@ -263,7 +263,7 @@
                                 <TextBlock Style="{StaticResource RowTitleStyle}" Text="Hiệu chỉnh tư thế" />
                                 <TextBlock
                                     Style="{StaticResource RowDescriptionStyle}"
-                                    Text="Ngồi đúng tư thế trong 10 giây để tạo dữ liệu chuẩn." />
+                                    Text="Ngồi đúng tư thế trong 10s." />
                             </StackPanel>
                             <Button
                                 Grid.Column="1"
@@ -277,7 +277,7 @@
                             CornerRadius="8">
                             <TextBlock
                                 Style="{StaticResource RowDescriptionStyle}"
-                                Text="Xem trước camera luôn bật trong lúc hiệu chỉnh (10 giây). Hình ảnh chỉ nằm trong bộ nhớ, không được lưu hay gửi đi." />
+                                Text="Preview luôn bật trong lúc hiệu chỉnh (10 giây). Hình ảnh của bạn sẽ không được lưu ở bất kỳ đâu" />
                         </Border>
 
                         <Grid ColumnSpacing="16">
@@ -370,7 +370,7 @@
                                 <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Mật khẩu" />
                                 <TextBlock
                                     Style="{StaticResource RowDescriptionStyle}"
-                                    Text="Bảo vệ cài đặt và việc kết thúc giờ nghỉ sớm." />
+                                    Text="Bảo vệ cài đặt và việc kết thúc breaktime sớm." />
                             </StackPanel>
                         </Grid>
 

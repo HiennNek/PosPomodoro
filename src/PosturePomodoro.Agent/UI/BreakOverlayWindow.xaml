@@ -58,7 +58,7 @@
                     Foreground="#CBD8EE"
                     TextAlignment="Center"
                     TextWrapping="Wrap"
-                    Text="Hãy nhìn ra xa, chớp mắt và thả lỏng vai." />
+                    Text="Hãy nhìn ra xa, chớp mắt và thả lỏng cơ thể." />
 
                 <ProgressBar
                     x:Name="CountdownBar"
@@ -90,7 +90,7 @@
                 <Button
                     x:Name="PasswordSkipButton"
                     Click="PasswordSkip_Click"
-                    Content="Kết thúc nghỉ" />
+                    Content="Kết thúc breaktime" />
             </StackPanel>
 
             <StackPanel
@@ -105,7 +105,7 @@
                     Foreground="#B7C8E8"
                     TextAlignment="Center"
                     TextWrapping="Wrap"
-                    Text="Kéo thanh trượt đến đầu để bỏ qua giờ nghỉ (10 giây)." />
+                    Text="Kéo hết thanh trượt để bỏ qua breaktime (10 giây)." />
                 <Slider
                     x:Name="HoldSlider"
                     Width="440"
@@ -133,7 +133,7 @@
                 Foreground="#7386A5"
                 TextAlignment="Center"
                 TextWrapping="Wrap"
-                Text="Giờ nghỉ này do Posture Pomodoro quản lý. Guardian sẽ mở lại màn hình nghỉ nếu bị đóng." />
+                Text="Màn hình breaktime sẽ tự bật nếu như bị đóng." />
         </StackPanel>
     </Grid>
 </Window>

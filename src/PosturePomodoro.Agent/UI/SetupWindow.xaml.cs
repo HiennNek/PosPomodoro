@@ -17,7 +17,7 @@ public sealed partial class SetupWindow : Window
     private static readonly string[] StepTitles =
     {
         "Chào mừng",
-        "Nhịp làm việc",
+        "Thời gian focus",
         "Tư thế ngồi",
         "Khởi động",
         "Mật khẩu",
@@ -26,11 +26,11 @@ public sealed partial class SetupWindow : Window
 
     private static readonly string[] StepSubtitles =
     {
-        "Cùng thiết lập Posture Pomodoro trong vài bước ngắn.",
-        "Chọn thời gian tập trung và nghỉ. Pomodoro tự chạy theo mặc định: 45 phút tập trung, 5 phút nghỉ.",
-        "Camera xử lý ngay trên máy. Hình ảnh không được lưu hay gửi đi.",
+        "Cùng thiết lập Posture Pomodoro trong vài bước đơn giản.",
+        "Chọn thời gian focus và break. Mặc định: 45 phút focus , 5 phút break.",
+        "Hình ảnh được xử lý trên máy và không được lưu lại hay gửi đi bất cứ đâu",
         "Chọn cách ứng dụng chạy khi bạn đăng nhập Windows.",
-        "Tùy chọn bảo vệ cài đặt và việc kết thúc giờ nghỉ sớm.",
+        "Tùy chọn bảo vệ cài đặt và việc kết thúc breaktime sớm.",
         "Kiểm tra lại lựa chọn rồi bấm Hoàn tất thiết lập."
     };
 
@@ -284,19 +284,19 @@ public sealed partial class SetupWindow : Window
     {
         SummaryPresetText.Text = PresetLabel();
         SummaryStartOnLaunchText.Text = StartOnLaunchToggle.IsOn
-            ? "Bật — tập trung ngay khi mở ứng dụng"
-            : "Tắt — tự bắt đầu bằng tay";
+            ? "Bật: tập trung ngay khi mở ứng dụng"
+            : "Tắt: tự bắt đầu thủ công";
         SummaryAutoNextText.Text = AutoStartFocusToggle.IsOn ? "Bật" : "Tắt";
         SummaryPostureText.Text = !PostureEnabledToggle.IsOn
             ? "Tắt"
             : _posture.Baseline is not null
-                ? "Bật — đã hiệu chỉnh"
-                : "Bật — chưa hiệu chỉnh";
+                ? "Bật: đã hiệu chỉnh"
+                : "Bật: chưa hiệu chỉnh";
         SummaryAutoStartText.Text = AutoStartToggle.IsOn ? "Bật" : "Tắt";
         SummaryPasswordText.Text = _snapshot?.PasswordEnabled == true
             ? "Đã có mật khẩu"
             : PasswordToggle.IsOn
-                ? "Sẽ đặt mật khẩu mới"
+                ? "Đặt mật khẩu mới"
                 : "Không đặt";
     }
 
@@ -305,11 +305,11 @@ public sealed partial class SetupWindow : Window
         var preset = (PomodoroPreset)Math.Clamp(PresetBox.SelectedIndex, 0, 4);
         return preset switch
         {
-            PomodoroPreset.Focus45 => "45 phút tập trung / 5 phút nghỉ",
-            PomodoroPreset.Focus25 => "25 phút tập trung / 5 phút nghỉ",
-            PomodoroPreset.Focus50 => "50 phút tập trung / 10 phút nghỉ",
-            PomodoroPreset.Focus90 => "90 phút tập trung / 20 phút nghỉ",
-            _ => $"{Integer(FocusBox, 45)} phút tập trung / {Integer(ShortBreakBox, 5)} phút nghỉ (tùy chỉnh)"
+            PomodoroPreset.Focus45 => "45 phút focus / 5 phút break",
+            PomodoroPreset.Focus25 => "25 phút focus / 5 phút break",
+            PomodoroPreset.Focus50 => "50 phút focus / 10 phút break",
+            PomodoroPreset.Focus90 => "90 phút focus / 20 phút break",
+            _ => $"{Integer(FocusBox, 45)} phút focus / {Integer(ShortBreakBox, 5)} phút break (tùy chỉnh)"
         };
     }
 

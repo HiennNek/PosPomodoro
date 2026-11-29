@@ -12,7 +12,7 @@
             Grid.Row="0"
             Margin="12,10,12,0"
             Style="{StaticResource BodyStrongTextBlockStyle}"
-            Text="Hiệu chỉnh tư thế — xem trước camera" />
+            Text="Hiệu chỉnh tư thế" />
         <Border Grid.Row="1" Background="Black" Margin="12,0,12,0" CornerRadius="6">
             <Image x:Name="PreviewImage" Stretch="Uniform" />
         </Border>
@@ -23,7 +23,7 @@
             </Grid.ColumnDefinitions>
             <TextBlock
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                Text="Ngồi thẳng, nhìn thẳng vào camera trong 10 giây. Hình ảnh chỉ nằm trong bộ nhớ và không bao giờ được lưu."
+                Text="Hãy ngồi thẳng và nhìn vào camera trong vòng 10s."
                 TextWrapping="Wrap"
                 VerticalAlignment="Center" />
             <Button Grid.Column="1" Click="Cancel_Click" Content="Hủy hiệu chỉnh" />
