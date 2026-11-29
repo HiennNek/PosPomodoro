@@ -17,6 +17,19 @@ on:
         required: false
         default: true
         type: boolean
+      createRelease:
+        description: Create/update a GitHub Release with the installer and checksums
+        required: false
+        default: true
+        type: boolean
+      releaseTag:
+        description: Release tag (leave empty for v1.0.0-<run number>)
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -68,6 +81,57 @@ jobs:
             artifacts/installer
           if-no-files-found: warn
 
-      # Note: movenet.onnx is committed so CI installers include camera/posture
-      # support. Code signing needs a private certificate and is deliberately
-      # not performed in CI.
+      - name: Package release assets
+        if: ${{ inputs.publishArtifacts && inputs.createRelease }}
+        shell: pwsh
+        run: |
+          $config = '${{ inputs.configuration }}'
+          $zip = "artifacts/PosturePomodoro-$config-x64.zip"
+          Compress-Archive -Path 'artifacts/publish/*' -DestinationPath $zip -Force
+          $items = @('artifacts/installer/PosturePomodoro.Setup.exe', $zip)
+          $sums = foreach ($item in $items) {
+            $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $item).Hash
+            "$hash  $([System.IO.Path]::GetFileName($item))"
+          }
+          $sums | Set-Content -LiteralPath 'artifacts/SHA256SUMS.txt' -Encoding utf8
+          Get-Content -LiteralPath 'artifacts/SHA256SUMS.txt'
+
+      - name: Create GitHub Release
+        if: ${{ inputs.publishArtifacts && inputs.createRelease }}
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = '${{ inputs.releaseTag }}'
+          if (-not $tag) { $tag = "v1.0.0-$env:GITHUB_RUN_NUMBER" }
+          $title = "Posture Pomodoro $tag"
+          $notes = @"
+          Manual CI build of commit $env:GITHUB_SHA.
+
+          - PosturePomodoro.Setup.exe - single-file installer (includes the MoveNet model and calibrated posture baseline)
+          - PosturePomodoro-*-x64.zip - self-contained Agent and Guardian publish output
+          - SHA256SUMS.txt - checksums for the assets
+
+          This build is not code-signed. Windows Smart App Control may block unsigned executables.
+          "@
+          $zip = Get-ChildItem 'artifacts/PosturePomodoro-*-x64.zip' |
+              Select-Object -First 1
+          if (-not $zip) { throw 'Packaged zip not found.' }
+          $assets = @(
+            'artifacts/installer/PosturePomodoro.Setup.exe',
+            $zip.FullName,
+            'artifacts/SHA256SUMS.txt'
+          )
+          gh release view $tag 2>$null | Out-Null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag @assets --clobber
+          }
+          else {
+            gh release create $tag @assets --title $title --notes $notes
+          }
+          if ($LASTEXITCODE -ne 0) { throw "Could not publish GitHub Release $tag." }
+          Write-Host "Published GitHub Release $tag"
+
+      # Note: movenet.onnx and the calibrated posture baseline are committed so
+      # CI installers include camera/posture support. Code signing needs a
+      # private certificate and is deliberately not performed in CI.

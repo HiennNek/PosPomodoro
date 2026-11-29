@@ -163,9 +163,12 @@ click `^` and drag it out to pin it.
 
 `.github/workflows/build.yml` is **manual only** (`workflow_dispatch`). In GitHub
 Actions, open **Actions → Manual build → Run workflow** to restore, build, run
-the tests and optionally publish/upload self-contained artifacts. It never runs
-on push or pull request. Code signing and the gitignored ONNX model are local
-steps, not part of CI.
+the tests, publish/upload self-contained artifacts and create or update a GitHub
+Release with the single-file installer, a zip of the publish output and SHA-256
+checksums. The release tag defaults to `v1.0.0-<run number>` and can be set with
+the `releaseTag` input; `createRelease` can disable it. It never runs on push or
+pull request. The MoveNet model and calibrated posture baseline are committed,
+so CI installers support the camera. Code signing remains a local step.
 
 ## Repository layout
 
