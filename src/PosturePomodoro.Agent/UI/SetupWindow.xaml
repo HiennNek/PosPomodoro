@@ -308,7 +308,7 @@
                                 Text="Bấm Hoàn tất thiết lập để lưu. Bạn có thể mở lại Cài đặt từ biểu tượng ở system tray (khay hệ thống) thống bất cứ lúc nào." />
                             <TextBlock
                                 Style="{StaticResource DescriptionStyle}"
-                                Text="Made by Hien & Minh - https://github.com/HiennNek/PosPomodoro" />
+                                Text="Made by Hien and Minh - https://github.com/HiennNek/PosPomodoro" />
                         </StackPanel>
                     </Border>
                 </StackPanel>
