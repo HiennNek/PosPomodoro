@@ -38,10 +38,16 @@ if ($modelFile.Length -lt 1MB) {
     throw "Pose model is only $($modelFile.Length) bytes; refusing to publish a broken installer."
 }
 
+$baseline = Join-Path $root 'src\PosturePomodoro.Agent\Assets\model\posture-baseline.json'
+if (-not (Test-Path -LiteralPath $baseline)) {
+    throw "Bundled posture baseline not found at $baseline."
+}
+
 $target = Join-Path $output 'Agent\Assets\model'
 New-Item -ItemType Directory -Force $target | Out-Null
 Copy-Item -LiteralPath $model (Join-Path $target 'movenet.onnx') -Force
-Write-Host "Included pose model ($([math]::Round($modelFile.Length / 1MB, 1)) MB)." -ForegroundColor Green
+Copy-Item -LiteralPath $baseline (Join-Path $target 'posture-baseline.json') -Force
+Write-Host "Included pose model ($([math]::Round($modelFile.Length / 1MB, 1)) MB) and posture baseline." -ForegroundColor Green
 
 Write-Host "Building the setup executable ($Configuration)..." -ForegroundColor Cyan
 $installerOutput = Join-Path $root 'artifacts\installer'

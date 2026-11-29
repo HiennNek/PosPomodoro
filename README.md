@@ -24,8 +24,9 @@ processed in memory and never written to disk.
   position and z-order every second. If no overlay is seen for two minutes, the
   Guardian asks the agent to lock the workstation.
 - Posture monitoring at 3–5 fps while you are present and 1 fps when the chair
-  is empty or the session is locked. A 10-second calibration builds a personal
-  baseline; warnings fire after 10 seconds of continuous slouching, shoulder
+  is empty or the session is locked. A calibrated baseline is bundled so checks
+  work immediately; a 10-second calibration replaces it with a personal one.
+  Warnings fire after 10 seconds of continuous slouching, shoulder
   tilt, head tilt or sitting too close, with a cooldown. Calibration always shows
   a live camera preview (no option to disable); frames stay in memory.
 - Optional password: Argon2id hash with salt, stored only in ProgramData with

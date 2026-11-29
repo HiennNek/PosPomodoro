@@ -49,7 +49,9 @@ jobs:
           }
           $size = (Get-Item -LiteralPath $model).Length
           if ($size -lt 1MB) { throw "Pose model is only $size bytes." }
-          Write-Host "Pose model present: $([math]::Round($size / 1MB, 1)) MB"
+          $baseline = 'src/PosturePomodoro.Agent/Assets/model/posture-baseline.json'
+          if (-not (Test-Path -LiteralPath $baseline)) { throw "Missing $baseline." }
+          Write-Host "Pose model present: $([math]::Round($size / 1MB, 1)) MB; baseline present."
 
       - name: Publish release artifacts
         if: ${{ inputs.publishArtifacts }}

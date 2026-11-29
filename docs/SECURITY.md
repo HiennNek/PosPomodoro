@@ -119,8 +119,12 @@ documented boundary of the design.
   template or identity is created or stored. The live calibration preview is
   always shown during the 10-second calibration (there is no off switch); it
   renders frames from memory only and never writes them to disk.
-- The only persisted posture artifact is `posture-baseline.json` in the user's
-  local app data: median angles and ratios, no images.
+- The only persisted posture artifact is `posture-baseline.json`. A calibrated
+  default is bundled with the app so posture checks work immediately; each user's
+  own calibration is then saved to their local app data and takes precedence.
+  It contains only numbers — angles, ratios, median absolute deviations, sample
+  count and a timestamp. No images, face embeddings, landmarks or identity data
+  are stored.
 - Logs contain lifecycle and error messages. They do not contain frames,
   passwords, hashes or recovery codes.
 - There is no network client in either process.

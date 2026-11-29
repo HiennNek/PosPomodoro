@@ -16,6 +16,7 @@ public sealed class PosturePipeline : IAsyncDisposable
     private readonly object _gate = new();
     private readonly string _modelPath;
     private readonly string _baselinePath;
+    private readonly string _bundledBaselinePath;
     private PostureMonitor? _monitor;
     private AppSettings _settings = new();
     private PostureUpdate? _latest;
@@ -36,6 +37,8 @@ public sealed class PosturePipeline : IAsyncDisposable
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "PosturePomodoro",
             "posture-baseline.json");
+        _bundledBaselinePath = Path.Combine(
+            AppContext.BaseDirectory, "Assets", "model", "posture-baseline.json");
         _camera.FrameArrived += OnFrameArrived;
     }
 
@@ -378,16 +381,26 @@ public sealed class PosturePipeline : IAsyncDisposable
 
     private PostureBaseline? LoadBaseline()
     {
+        // A user's own calibration always wins. The bundled baseline is only a
+        // sensible starting point for fresh installs, so posture checks work
+        // before the first 10-second calibration.
+        var path = File.Exists(_baselinePath) ? _baselinePath : _bundledBaselinePath;
         try
         {
-            if (!File.Exists(_baselinePath))
+            if (!File.Exists(path))
             {
                 return null;
             }
 
-            return JsonSerializer.Deserialize<PostureBaseline>(
-                File.ReadAllText(_baselinePath),
+            var baseline = JsonSerializer.Deserialize<PostureBaseline>(
+                File.ReadAllText(path),
                 JsonDefaults.Options);
+            if (baseline is not null && path == _bundledBaselinePath)
+            {
+                AgentLog.Info("Using the bundled posture baseline.");
+            }
+
+            return baseline;
         }
         catch (Exception ex) when (ex is IOException or JsonException)
         {
