@@ -43,8 +43,10 @@ secrets.json
 appsettings.local.json
 *.local.ps1
 
-# Model binaries are fetched by scripts\fetch-model.ps1
+# Model binaries: the known-good MoveNet model is committed so CI-built
+# installers include posture/camera support. Other model variants stay ignored.
 src/PosturePomodoro.Agent/Assets/model/*.onnx
+!src/PosturePomodoro.Agent/Assets/model/movenet.onnx
 src/PosturePomodoro.Agent/Assets/model/*.onnx.data
 
 # Installer payload is generated from artifacts\publish

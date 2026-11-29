@@ -29,14 +29,19 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 $model = Join-Path $root 'src\PosturePomodoro.Agent\Assets\model\movenet.onnx'
-if (Test-Path $model) {
-    $target = Join-Path $output 'Agent\Assets\model'
-    New-Item -ItemType Directory -Force $target | Out-Null
-    Copy-Item $model (Join-Path $target 'movenet.onnx') -Force
+if (-not (Test-Path -LiteralPath $model)) {
+    throw "Pose model not found at $model. The installer would have no camera/posture support. Run scripts\fetch-model.ps1 -Source <path> or -Url <url> first."
 }
-else {
-    Write-Warning 'No pose model found. Run scripts\fetch-model.ps1 before installing if you want posture checks.'
+
+$modelFile = Get-Item -LiteralPath $model
+if ($modelFile.Length -lt 1MB) {
+    throw "Pose model is only $($modelFile.Length) bytes; refusing to publish a broken installer."
 }
+
+$target = Join-Path $output 'Agent\Assets\model'
+New-Item -ItemType Directory -Force $target | Out-Null
+Copy-Item -LiteralPath $model (Join-Path $target 'movenet.onnx') -Force
+Write-Host "Included pose model ($([math]::Round($modelFile.Length / 1MB, 1)) MB)." -ForegroundColor Green
 
 Write-Host "Building the setup executable ($Configuration)..." -ForegroundColor Cyan
 $installerOutput = Join-Path $root 'artifacts\installer'

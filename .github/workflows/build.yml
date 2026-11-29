@@ -40,6 +40,17 @@ jobs:
         shell: pwsh
         run: ./scripts/test-inproc.ps1
 
+      - name: Verify pose model
+        shell: pwsh
+        run: |
+          $model = 'src/PosturePomodoro.Agent/Assets/model/movenet.onnx'
+          if (-not (Test-Path -LiteralPath $model)) {
+            throw "Missing $model. CI-built installers must include the pose model, otherwise the camera never starts."
+          }
+          $size = (Get-Item -LiteralPath $model).Length
+          if ($size -lt 1MB) { throw "Pose model is only $size bytes." }
+          Write-Host "Pose model present: $([math]::Round($size / 1MB, 1)) MB"
+
       - name: Publish release artifacts
         if: ${{ inputs.publishArtifacts }}
         shell: pwsh
@@ -55,6 +66,6 @@ jobs:
             artifacts/installer
           if-no-files-found: warn
 
-      # Note: movenet.onnx is gitignored and fetched locally with
-      # scripts\fetch-model.ps1. Code signing needs a private certificate and
-      # is deliberately not performed in CI.
+      # Note: movenet.onnx is committed so CI installers include camera/posture
+      # support. Code signing needs a private certificate and is deliberately
+      # not performed in CI.
